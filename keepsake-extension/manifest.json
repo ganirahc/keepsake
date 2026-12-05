@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Keepsake",
+  "version": "1.0.0",
+  "description": "Save highlights, pages, images and links that inspire you. Private, local, free.",
+  "permissions": ["contextMenus", "storage", "unlimitedStorage", "activeTab", "scripting"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Save to Keepsake",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+K", "mac": "Alt+Shift+K" },
+      "description": "Open the Keepsake save popup"
+    },
+    "quick-save": {
+      "suggested_key": { "default": "Alt+Shift+S", "mac": "Alt+Shift+S" },
+      "description": "Instantly save the selected text (or the page)"
+    }
+  }
+}

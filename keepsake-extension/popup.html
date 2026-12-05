@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Keepsake</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span>keepsake</div>
+    <button id="openLibrary" class="ghost">Library →</button>
+  </header>
+
+  <section class="preview">
+    <div id="kind" class="kind">page</div>
+    <div id="pTitle" class="p-title">Loading…</div>
+    <div id="pHost" class="p-host"></div>
+    <blockquote id="pQuote" hidden></blockquote>
+  </section>
+
+  <label class="field">
+    <span>Why does this make you go “whoa”?</span>
+    <textarea id="note" rows="3" placeholder="Add a thought (optional)"></textarea>
+  </label>
+
+  <div class="row">
+    <label class="field grow">
+      <span>Collection</span>
+      <select id="collection"></select>
+    </label>
+    <label class="field grow" id="newColWrap" hidden>
+      <span>New collection</span>
+      <input id="newCol" placeholder="Name">
+    </label>
+  </div>
+
+  <label class="field">
+    <span>Tags</span>
+    <input id="tags" placeholder="design, typography">
+  </label>
+
+  <button id="save" class="primary">Save</button>
+  <p class="hint">Tip: select text first to save it as a highlight · <kbd>⌥⇧S</kbd> quick-save</p>
+
+  <script src="store.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
