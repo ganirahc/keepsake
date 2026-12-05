@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Keepsake",
-  "version": "1.0.0",
-  "description": "Save highlights, pages, images and links that inspire you. Private, local, free.",
-  "permissions": ["contextMenus", "storage", "unlimitedStorage", "activeTab", "scripting"],
+  "version": "1.1.0",
+  "description": "Save highlights, pages, images and links that inspire you. Private, free, syncs across your devices.",
+  "permissions": ["contextMenus", "storage", "unlimitedStorage", "activeTab", "scripting", "alarms"],
   "background": { "service_worker": "background.js" },
   "action": {
     "default_popup": "popup.html",

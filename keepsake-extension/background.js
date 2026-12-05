@@ -1,6 +1,16 @@
-importScripts('store.js');
+importScripts('config.js', 'store.js', 'sync.js');
+
+// Keep devices in step: sync when Chrome starts and every 5 minutes. (Saves sync within seconds.)
+function scheduleSync() {
+  chrome.alarms.get('keepsake-sync', a => { if (!a) chrome.alarms.create('keepsake-sync', { periodInMinutes: 5 }); });
+}
+chrome.runtime.onStartup.addListener(() => { scheduleSync(); KS.sync.run(); });
+chrome.alarms.onAlarm.addListener(a => { if (a.name === 'keepsake-sync') KS.sync.run(); });
+
 
 chrome.runtime.onInstalled.addListener(() => {
+  scheduleSync();
+  KS.sync.run();
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({ id: 'save-selection', title: 'Save highlight to Keepsake', contexts: ['selection'] });
     chrome.contextMenus.create({ id: 'save-image', title: 'Save image to Keepsake', contexts: ['image'] });

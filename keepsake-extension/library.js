@@ -141,18 +141,31 @@ function render() {
 }
 
 // ---------- detail drawer ----------
+// Edits are collected per item and saved together, so quick edits to the title, note
+// and tags (or switching items) can never drop each other.
+const pending = new Map();
 let saveTimer;
 function patchLater(id, patch) {
+  pending.set(id, { ...(pending.get(id) || {}), ...patch });
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => {
+  saveTimer = setTimeout(flushPending, 400);
+}
+async function flushPending() {
+  clearTimeout(saveTimer);
+  const batch = [...pending];
+  pending.clear();
+  for (const [id, patch] of batch) {
     await KS.updateItem(id, patch);
     const local = state.items.find(i => i.id === id);
     if (local) Object.assign(local, patch);
-    render();
-  }, 400);
+  }
+  if (batch.length) render();
 }
+window.addEventListener('pagehide', flushPending);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushPending(); });
 
 function openDrawer(id, scrollTop = true) {
+  if (id !== state.openId) flushPending();
   const it = state.items.find(i => i.id === id);
   if (!it) return closeDrawer();
   state.openId = id;
@@ -227,6 +240,7 @@ function openDrawer(id, scrollTop = true) {
 }
 
 function closeDrawer() {
+  flushPending();
   state.openId = null;
   $('drawer').hidden = true;
   $('scrim').hidden = true;
@@ -281,14 +295,10 @@ $('importFile').addEventListener('change', async e => {
   e.target.value = '';
 });
 
-// Refresh when something is saved from another tab.
-if (KS.hasChrome) {
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && (changes.items || changes.collections)) {
-      const editing = document.activeElement.closest?.('.drawer');
-      if (!editing) load();
-    }
-  });
-}
+// Refresh when something changes elsewhere: another tab, the popup, or a sync from another device.
+KS.onChange(() => {
+  const editing = document.activeElement.closest?.('.drawer');
+  if (!editing) load();
+});
 
 load();

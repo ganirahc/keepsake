@@ -93,3 +93,19 @@ body { min-height: 100vh; }
   .nav-item { width: auto; }
   .side .add-col { flex-basis: 100%; }
 }
+
+/* ---------- sync / account ---------- */
+.sync-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.sdot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+.sdot.ok { background: #16a34a; } .sdot.busy { background: #ca8a04; } .sdot.bad { background: #dc2626; }
+dialog.account {
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink);
+  padding: 22px; width: min(420px, calc(100vw - 32px)); box-shadow: var(--shadow);
+}
+dialog.account::backdrop { background: rgba(0, 0, 0, .35); }
+dialog.account h2 { margin: 0 0 8px; font-family: var(--serif); font-weight: 500; }
+dialog.account .acc-form { display: flex; flex-direction: column; gap: 8px; }
+dialog.account .acc-actions { display: flex; gap: 8px; margin-top: 4px; }
+dialog.account .small { font-size: 12px; }
+dialog.account .msg { color: #dc2626; margin: 0; min-height: 1em; font-size: 13px; }
+dialog.account .close { margin-top: 8px; }
